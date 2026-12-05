@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Me perdonas?</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffe6ea;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            overflow: hidden; /* Evita que salgan barras de desplazamiento */
+        }
+
+        h1 {
+            color: #d6336c;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .botones {
+            display: flex;
+            gap: 20px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #btnSi {
+            background-color: #28a745;
+            color: white;
+            box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+        }
+
+        #btnSi:hover {
+            transform: scale(1.1);
+        }
+
+        #btnNo {
+            background-color: #dc3545;
+            color: white;
+            box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+            position: relative;
+        }
+
+        /* Pantalla oculta que sale al decir que SÍ */
+        #respuesta {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        #respuesta img {
+            max-width: 300px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Pantalla de la pregunta -->
+    <div id="pregunta">
+        <h1>¿Me perdonas? 🥺</h1>
+        <div class="botones">
+            <button id="btnSi">Sí</button>
+            <button id="btnNo">No</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de respuesta positiva -->
+    <div id="respuesta">
+        <h1>Okeey TQM ❤️</h1>
+        <!-- Asegúrate de tener una imagen llamada perrito.jpg en la misma carpeta -->
+        <img src="images (2).jpg" alt="Perrito con flores">
+    </div>
+
+    <script>
+        const btnNo = document.getElementById('btnNo');
+        const btnSi = document.getElementById('btnSi');
+        const pregunta = document.getElementById('pregunta');
+        const respuesta = document.getElementById('respuesta');
+
+        // Función para mover el botón "No" a un lugar aleatorio
+        function moverBoton() {
+            const anchoVentana = window.innerWidth - btnNo.offsetWidth - 20;
+            const altoVentana = window.innerHeight - btnNo.offsetHeight - 20;
+
+            const randomX = Math.max(10, Math.floor(Math.random() * anchoVentana));
+            const randomY = Math.max(10, Math.floor(Math.random() * altoVentana));
+
+            btnNo.style.position = 'absolute';
+            btnNo.style.left = randomX + 'px';
+            btnNo.style.top = randomY + 'px';
+        }
+
+        // Se mueve al pasar el mouse (PC) o al intentar tocarlo (Celular)
+        btnNo.addEventListener('mouseover', moverBoton);
+        btnNo.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Evita que se haga clic en celular
+            moverBoton();
+        });
+
+        // Acción al presionar "Sí"
+        btnSi.addEventListener('click', () => {
+            pregunta.style.display = 'none';
+            respuesta.style.display = 'flex';
+        });
+    </script>
+
+</body>
+</html>
